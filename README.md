@@ -11,6 +11,8 @@
 
 </div>
 
+> **⚠️ Important:** You need to manage which apps each mode **opens** and **closes** yourself in the config file (`%APPDATA%\ModeDeck\config.json`).
+
 ---
 
 ## 🎯 What does ModeDeck do?
@@ -23,8 +25,6 @@ Press **`Ctrl + Shift + M`** (or click its tray icon) and pick a mood:
 | 🎮 **Gaming Mode** | 🟢 Emerald | Boosts PC power, opens **Discord** & **Steam**, closes work apps |
 | 💻 **Dev / Focus Mode** | 🔵 Cyan | Opens **Spotify** + **your IDE / VS Code**, closes **Discord** & games |
 | 🎧 **Chill / Media Mode** | 🟡 Amber | Closes work apps, opens **Spotify** & your **default browser** |
-
-*(You can change any app in 2 seconds right inside the app — no coding needed!)*
 
 ---
 
@@ -43,9 +43,8 @@ Press **`Ctrl + Shift + M`** (or click its tray icon) and pick a mood:
 
 - **Open / Hide:** Press **`Ctrl + Shift + M`** anywhere on your PC (or click the ModeDeck icon near your clock).
 - **Switch Modes:** Click **Gaming**, **Dev / Focus**, or **Chill / Media**.
-- **Pick Your Own Apps:** Click the tiny **sliders icon** on any card → check the apps you want to **Open** or **Close** → click **Save**.
-- **Auto-Save Your Current Screen:** Open the apps you like, click **Capture Current Setup**, and ModeDeck remembers them for you!
-- **Reset Everything:** Click **Smart Defaults** at the bottom to auto-find your apps again.
+- **Manage Apps:** Open `%APPDATA%\ModeDeck\config.json` (or click the JSON icon in the top-right header) to choose which apps each mode opens (`launch_apps`) and closes (`kill_processes`).
+- **Reload Changes:** Click **Reload** at the bottom after editing `config.json`.
 
 ---
 
