@@ -40,6 +40,6 @@ jobs:
         with:
           tagName: v__VERSION__
           releaseName: "ModeDeck v__VERSION__"
-          releaseBody: "Download `ModeDeck_*_x64-setup.exe` (recommended) or the `.msi` installer below."
+          releaseBody: "Download the `.exe` setup wizard below, double-click it, and click Install."
           releaseDraft: false
           prerelease: false

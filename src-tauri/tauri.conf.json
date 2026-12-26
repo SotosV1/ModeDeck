@@ -38,7 +38,7 @@
   },
   "bundle": {
     "active": true,
-    "targets": ["nsis", "msi"],
+    "targets": ["nsis"],
     "category": "Utility",
     "shortDescription": "Ultra-lightweight native Windows environment switcher",
     "longDescription": "ModeDeck switches your Windows 11 PC between Gaming, Dev / Focus, and Chill / Media environments with one click or a global hotkey.",
