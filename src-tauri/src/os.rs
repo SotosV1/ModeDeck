@@ -568,7 +568,27 @@ pub fn set_power_plan(target: &str) -> (String, bool, Option<String>) {
     }
 }
 
+fn strip_shell_prefix(entry: &str) -> &str {
+    if entry.len() > 17 && entry[..17].eq_ignore_ascii_case("shell:appsfolder\\") {
+        &entry[17..]
+    } else {
+        entry
+    }
+}
+
+fn is_direct_drive_path(entry: &str) -> bool {
+    let b = entry.as_bytes();
+    b.len() >= 3
+        && b[0].is_ascii_alphabetic()
+        && b[1] == b':'
+        && (b[2] == b'\\' || b[2] == b'/')
+}
+
 fn is_shell_app_id(entry: &str) -> bool {
+    let inner = strip_shell_prefix(entry.trim());
+    if is_direct_drive_path(inner) {
+        return false;
+    }
     let lower = entry.to_ascii_lowercase();
     if lower.starts_with("shell:appsfolder\\") {
         return true;
@@ -631,13 +651,14 @@ pub fn launch_apps_detached(apps: &[String]) -> (Vec<String>, Vec<String>) {
 
         #[cfg(target_os = "windows")]
         {
+            let clean_entry = strip_shell_prefix(trimmed);
             let mut cmd = if is_shell_app_id(trimmed) {
                 let mut c = Command::new("explorer.exe");
                 c.arg(shell_target_for(trimmed));
                 c
             } else {
                 let mut c = Command::new("cmd");
-                c.args(["/C", "start", "", trimmed]);
+                c.args(["/C", "start", "", clean_entry]);
                 c
             };
             cmd.creation_flags(CREATE_NO_WINDOW | DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP);

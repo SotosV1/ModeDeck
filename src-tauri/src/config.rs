@@ -125,7 +125,17 @@ fn find_installed_match(installed: &[InstalledApp], rule: &KnownAppRule) -> Opti
             continue;
         }
         if rule.keywords.iter().any(|kw| lower.contains(kw)) {
-            return Some(format!("shell:appsFolder\\{}", app.app_id));
+            let id = app.app_id.trim();
+            // Direct filesystem paths like "C:\...\Spotify.exe" should launch directly,
+            // not via shell:appsFolder\
+            let is_direct_path = id.len() >= 3
+                && id.as_bytes()[0].is_ascii_alphabetic()
+                && id.as_bytes()[1] == b':'
+                && (id.as_bytes()[2] == b'\\' || id.as_bytes()[2] == b'/');
+            if is_direct_path {
+                return Some(id.to_string());
+            }
+            return Some(format!("shell:appsFolder\\{}", id));
         }
     }
     None
